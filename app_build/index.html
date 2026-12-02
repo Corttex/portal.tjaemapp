@@ -300,7 +300,7 @@
                 for="cpf-input">CPF ou Registro</label>
               <input
                 class="w-full bg-surface-container-low border border-outline-variant/40 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/40 text-sm text-on-surface placeholder:text-on-surface-variant/40 transition-all outline-none"
-                id="cpf-input" placeholder="000.000.000-00" type="text" value="123.456.789-00" />
+                id="cpf-input" placeholder="000.000.000-00" type="text" autocomplete="off" />
             </div>
             <div>
               <div class="flex justify-between items-center mb-1.5">
@@ -311,7 +311,7 @@
               </div>
               <input
                 class="w-full bg-surface-container-low border border-outline-variant/40 rounded-xl py-2.5 px-4 focus:ring-2 focus:ring-primary/40 text-sm text-on-surface placeholder:text-on-surface-variant/40 transition-all outline-none"
-                id="pass-input" placeholder="••••••••••••" type="password" value="senha123" />
+                id="pass-input" placeholder="••••••••••••" type="password" autocomplete="off" />
             </div>
             <button
               class="w-full py-3.5 judicial-gradient text-on-primary font-sans font-bold rounded-xl hover:opacity-95 transition-all text-xs uppercase tracking-widest mt-2 cursor-pointer shadow-lg"
@@ -321,10 +321,6 @@
           </form>
         </div>
 
-        <div class="text-center mb-8">
-          <p class="text-xs text-on-surface-variant">Não possui registro? <button onclick="toggleRegister(true)"
-              class="text-primary font-bold hover:underline cursor-pointer">Solicite sua conta aqui</button></p>
-        </div>
 
         <!-- Footer -->
         <footer
@@ -1980,12 +1976,10 @@ Dr. Alexandre Monteiro — Árbitro TJAEM-0442</textarea>
     }
 
     function toggleRegister(show) {
+      // Cadastro desabilitado temporariamente até refinamento
       const modal = document.getElementById('register-modal');
-      if (show) {
-        modal.classList.remove('hidden');
-      } else {
-        modal.classList.add('hidden');
-      }
+      if (modal) modal.classList.add('hidden');
+      return false;
     }
 
     function togglePaymentMethod(method) {
